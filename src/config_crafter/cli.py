@@ -14,11 +14,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument("--risk", choices=RISK_LEVELS, default="medium", help="Comfort zone for the config.")
     parser.add_argument("--notes", default="", help="Extra context to keep in mind.")
     parser.add_argument("--count", type=int, default=1, help="How many variants to emit.")
+    parser.add_argument("--seed", type=int, default=None, help="Fix the seed for repeatable drafts.")
     return parser.parse_args(argv)
 
 
 def run(argv: Optional[Sequence[str]] = None) -> None:
     args = parse_args(argv)
     for _index in range(args.count):
-        profile = craft_profile(args.theme, args.risk, args.notes)
+        profile = craft_profile(args.theme, args.risk, args.notes, seed=args.seed)
         print(profile)
