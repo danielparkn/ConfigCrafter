@@ -3,6 +3,7 @@ import argparse
 from typing import Optional, Sequence
 
 from .builder import craft_profile
+from .formatter import format_profile
 
 THEMES = ["web2", "web3", "ai", "trading", "tooling"]
 RISK_LEVELS = ["low", "medium", "high"]
@@ -22,4 +23,5 @@ def run(argv: Optional[Sequence[str]] = None) -> None:
     args = parse_args(argv)
     for _index in range(args.count):
         profile = craft_profile(args.theme, args.risk, args.notes, seed=args.seed)
-        print(profile)
+        print(format_profile(profile))
+        print(\"-\" * 40)
